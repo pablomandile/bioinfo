@@ -293,7 +293,7 @@ class DemoTest extends TestCase
     private function elResetPasaElFiltro(): bool
     {
         foreach (app(Schedule::class)->events() as $evento) {
-            if (str_contains($evento->command ?? '', 'demo:reset')) {
+            if ($evento->description === 'demo:reset') {
                 return $evento->filtersPass($this->app);
             }
         }
